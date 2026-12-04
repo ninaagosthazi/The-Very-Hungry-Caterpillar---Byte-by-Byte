@@ -13,16 +13,15 @@ color:
     li t1, 0x66BF55         #light green
     sw t1, 4(t0)
     li t1, 0x375F38         #dark green
-    sw t1, 8(t0)
+    sw t1, 8(t0)  
     li t1, 0xFFA500         #orange
     sw t1, 12(t0)
-
 show:
     li   t0, PRESENT
     sw   t0, 0(t0)
     li   a7, 10
     ecall
-
+    
 draw_func:
     mv t1, a2          #starting y
     add t3, t1, a3     #end y
@@ -48,6 +47,13 @@ next_y:
 end:
     ret
 fruit_func:
+    addi sp, sp, -24
+    sw a0, 0(sp)       # center x
+    sw a1, 4(sp)       # center y
+    sw a2, 8(sp)       # radius
+    sw a3, 12(sp)      # color
+    sw t4, 16(sp)
+    sw t5, 20(sp)
     mv   t4, a0          # center x
     mv   t5, a1          # center y
     mv   t6, a2          # radius
@@ -78,4 +84,12 @@ next_y_center:
     addi a1, a1, 1
     j circle_y
 circle_done:
+    lw a0, 0(sp)
+    lw a1, 4(sp)
+    lw a2, 8(sp)
+    lw a3, 12(sp)
+    lw t4, 16(sp)
+    lw t5, 20(sp)
+    addi sp, sp, 24
     ret
+
