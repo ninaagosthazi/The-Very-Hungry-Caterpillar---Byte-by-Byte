@@ -58,21 +58,21 @@ circle_y:
     bgt  a1, t6, circle_done
     sub  a0, zero, t6    #-radius
 circle_x:
-    bgt  a0, t6, next_y  
-    mul  t0, a0, a0      
-    mul  t1, a1, a1
-    add  t0, t0, t1
-    bgt  t0, a5, skip
-    add  t2, t4, a0
+    bgt  a0, t6, next_y_center
+    mul  t0, a0, a0      #find x^2
+    mul  t1, a1, a1      #find y^2
+    add  t0, t0, t1    #find x^2+y^2
+    bgt  t0, a5, skip    #determain if outside circle
+    add  t2, t4, a0    #find x and y locations
     add  t3, t5, a1
-    li   t0, W
+    li   t0, W        #finding and loading the address
     mul  t3, t3, t0
     add  t3, t3, t2
     li   t0, FB
     add  t3, t3, t0
-    sb   a4, 0(t3)
+    sb   a4, 0(t3)    #color
 skip:
-    addi a0, a0, 1
+    addi a0, a0, 1    #next x
     j circle_x
 next_y_center:
     addi a1, a1, 1
